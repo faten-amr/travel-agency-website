@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trepora — Travel Further, Feel More</title>
+<meta name="description" content="Trepora is a boutique travel agency crafting real, guided journeys to France, Italy, Japan, Morocco, Greece and Egypt — with transparent pricing and real local expertise.">
+<style>
+/* =========================================================
+   TREPORA — Travel Agency
+   Design language: vintage travel-poster meets postcard/passport.
+   Palette: deep atlas navy, brass gold, clay stamp red, postcard cream.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root{
+  --ink:#17211d;
+  --navy:#152238;
+  --navy-2:#1e335a;
+  --paper:#f5efe1;
+  --paper-2:#efe6d1;
+  --gold:#c99a3d;
+  --gold-light:#e3bd6d;
+  --clay:#a34c34;
+  --line: rgba(23,33,29,0.16);
+  --line-strong: rgba(23,33,29,0.32);
+  --shadow: 0 18px 40px rgba(21,34,56,0.18);
+  --radius: 2px;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'Space Mono', monospace;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,h4{font-family:var(--serif);margin:0 0 .5em;font-weight:600;letter-spacing:-0.01em;}
+p{margin:0 0 1em;}
+.container{max-width:1180px;margin:0 auto;padding:0 28px;}
+.eyebrow{
+  font-family:var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.16em;
+  font-size:.72rem;
+  color:var(--clay);
+  display:inline-flex;
+  align-items:center;
+  gap:.5em;
+}
+.eyebrow::before{
+  content:"";
+  width:22px;height:1px;
+  background:var(--clay);
+  display:inline-block;
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation:none !important; transition:none !important;}
+}
+
+/* ---------- Header / Nav (boarding-pass strip) ---------- */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  background:var(--navy);
+  color:var(--paper);
+  border-bottom:3px dashed var(--gold);
+}
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 28px;
+  max-width:1180px; margin:0 auto;
+}
+.brand{
+  font-family:var(--serif);
+  font-size:1.5rem;
+  font-weight:700;
+  letter-spacing:.01em;
+  display:flex; align-items:baseline; gap:.4em;
+}
+.brand .dot{color:var(--gold-light);}
+.nav-links{
+  display:flex; gap:28px; align-items:center;
+  font-family:var(--mono);
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.nav-links a{
+  opacity:.85; padding:6px 2px; border-bottom:2px solid transparent;
+}
+.nav-links a:hover{opacity:1; border-color:var(--gold);}
+.nav-cta{
+  background:var(--gold); color:var(--navy) !important;
+  padding:9px 18px !important; border-radius:var(--radius);
+  font-weight:700; border-bottom:none !important;
+}
+.nav-toggle{display:none;}
+
+@media (max-width:820px){
+  .nav-links{
+    position:fixed; inset:64px 0 auto 0; background:var(--navy);
+    flex-direction:column; align-items:flex-start; gap:0;
+    padding:8px 28px 20px; border-bottom:3px dashed var(--gold);
+    transform:translateY(-130%); transition:transform .3s ease;
+  }
+  .nav-links.open{transform:translateY(0);}
+  .nav-links a{width:100%; padding:12px 0; border-bottom:1px solid rgba(245,239,225,.12);}
+  .nav-toggle{
+    display:block; background:none; border:1px solid var(--paper);
+    color:var(--paper); font-family:var(--mono); font-size:.7rem;
+    padding:8px 12px; letter-spacing:.1em; text-transform:uppercase;
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  min-height:86vh;
+  display:flex; align-items:flex-end;
+  background-size:cover; background-position:center;
+  color:var(--paper);
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(21,34,56,.35) 0%, rgba(21,34,56,.55) 55%, rgba(15,22,35,.92) 100%);
+}
+.hero-inner{position:relative; z-index:2; padding:64px 28px 56px; max-width:1180px; margin:0 auto; width:100%;}
+.hero .eyebrow{color:var(--gold-light);}
+.hero .eyebrow::before{background:var(--gold-light);}
+.hero h1{
+  font-size:clamp(2.4rem, 6vw, 4.6rem);
+  line-height:1.02;
+  max-width:14ch;
+  margin:.3em 0 .35em;
+  color:#fff;
+}
+.hero p.lead{max-width:52ch; font-size:1.1rem; color:#eee7d6;}
+.hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-top:28px;}
+
+.btn{
+  display:inline-flex; align-items:center; gap:.5em;
+  font-family:var(--mono); text-transform:uppercase; letter-spacing:.08em; font-size:.78rem;
+  padding:14px 26px; border-radius:var(--radius);
+  border:1px solid transparent; cursor:pointer;
+}
+.btn-primary{background:var(--gold); color:var(--navy); font-weight:700;}
+.btn-primary:hover{background:var(--gold-light);}
+.btn-outline{border-color:rgba(255,255,255,.55); color:#fff;}
+.btn-outline:hover{border-color:#fff; background:rgba(255,255,255,.08);}
+.btn-dark{background:var(--navy); color:var(--paper); font-weight:700;}
+.btn-dark:hover{background:var(--navy-2);}
+.btn-block{width:100%; justify-content:center;}
+
+/* flight path divider */
+.route{
+  display:flex; align-items:center; gap:10px;
+  color:var(--clay); font-family:var(--mono); font-size:.75rem;
+  letter-spacing:.06em; text-transform:uppercase;
+  margin:8px 0 30px;
+}
+.route .line{flex:1; height:0; border-top:2px dashed var(--line-strong); position:relative;}
+.route .line::after{content:"✈"; position:absolute; right:0; top:-11px; font-size:1rem;}
+
+/* ---------- Sections ---------- */
+section{padding:84px 0;}
+.section-head{max-width:640px; margin-bottom:48px;}
+.section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);}
+.bg-navy{background:var(--navy); color:var(--paper);}
+.bg-navy h2, .bg-navy h3{color:#fff;}
+.bg-alt{background:var(--paper-2);}
+
+/* ---------- Service / feature cards ---------- */
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+.grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:28px;}
+@media (max-width:900px){.grid-3{grid-template-columns:1fr 1fr;} }
+@media (max-width:640px){.grid-3, .grid-2{grid-template-columns:1fr;}}
+
+.feature{
+  background:#fff; border:1px solid var(--line); padding:30px 26px;
+  border-radius:var(--radius);
+}
+.feature .num{
+  font-family:var(--mono); color:var(--gold); font-size:.78rem; letter-spacing:.1em;
+}
+.feature h3{font-size:1.2rem; margin-top:.5em;}
+
+/* ---------- Postcard / destination cards ---------- */
+.card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:32px;}
+@media (max-width:980px){.card-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:640px){.card-grid{grid-template-columns:1fr;}}
+
+.postcard{
+  background:#fffdf8;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  position:relative;
+  transition:transform .25s ease, box-shadow .25s ease;
+  display:flex; flex-direction:column;
+}
+.postcard:hover{transform:translateY(-6px); box-shadow:0 26px 50px rgba(21,34,56,.25);}
+.postcard-img{
+  aspect-ratio:4/3; overflow:hidden; position:relative;
+}
+.postcard-img img{width:100%; height:100%; object-fit:cover;}
+.stamp{
+  position:absolute; top:14px; right:14px;
+  background:rgba(245,239,225,.94);
+  border:2px dotted var(--clay);
+  color:var(--clay);
+  font-family:var(--mono); font-weight:700; font-size:.72rem;
+  padding:6px 10px; letter-spacing:.06em;
+  transform:rotate(4deg);
+}
+.postcard-body{padding:22px 22px 24px; display:flex; flex-direction:column; gap:8px; flex:1;}
+.postcard-body h3{font-size:1.35rem; margin-bottom:0;}
+.postcard-body .tagline{color:var(--clay); font-size:.85rem; font-family:var(--mono); text-transform:uppercase; letter-spacing:.05em;}
+.postcard-body p{color:#3c453f; font-size:.95rem;}
+.postcard-foot{
+  margin-top:auto; padding-top:14px; border-top:1px dashed var(--line-strong);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.postcard-foot .from{font-family:var(--mono); font-size:.8rem; color:#555;}
+.postcard-foot .from b{color:var(--ink); font-size:1.05rem;}
+.postcard-foot a{font-family:var(--mono); font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--navy); border-bottom:1px solid var(--navy);}
+
+/* ---------- Testimonials ---------- */
+.quote-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+@media (max-width:900px){.quote-grid{grid-template-columns:1fr;}}
+.quote{background:#fff; border:1px solid var(--line); padding:26px; position:relative;}
+.quote:before{content:"“"; font-family:var(--serif); font-size:3rem; color:var(--gold); line-height:0; position:absolute; top:26px; left:20px;}
+.quote p{padding-left:8px; margin-top:18px; font-style:italic;}
+.quote .who{font-family:var(--mono); font-size:.78rem; color:var(--clay); text-transform:uppercase; letter-spacing:.06em;}
+
+/* ---------- Boarding pass info strip (country pages) ---------- */
+.boarding-pass{
+  display:grid; grid-template-columns:repeat(4,1fr) auto;
+  background:#fffdf8; border:1px solid var(--line); box-shadow:var(--shadow);
+  margin-top:-64px; position:relative; z-index:3;
+}
+.boarding-pass .bp-item{padding:22px 24px; border-right:1px dashed var(--line-strong);}
+.boarding-pass .bp-item:last-of-type{border-right:none;}
+.boarding-pass .bp-label{font-family:var(--mono); font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:var(--clay); margin-bottom:6px;}
+.boarding-pass .bp-value{font-family:var(--serif); font-size:1.15rem;}
+.boarding-pass .bp-stub{
+  background:var(--navy); color:var(--paper); display:flex; align-items:center; justify-content:center;
+  padding:0 26px; font-family:var(--mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; writing-mode:vertical-rl;
+}
+@media (max-width:900px){
+  .boarding-pass{grid-template-columns:repeat(2,1fr); margin-top:-40px;}
+  .boarding-pass .bp-item:nth-child(2){border-right:none;}
+  .boarding-pass .bp-stub{writing-mode:horizontal-tb; padding:14px; grid-column:1/-1;}
+}
+
+/* ---------- Place / food blocks ---------- */
+.place{
+  display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center;
+  margin-bottom:70px;
+}
+.place.reverse .place-img{order:2;}
+.place-img{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); aspect-ratio:5/4;}
+.place-img img{width:100%; height:100%; object-fit:cover;}
+.place-text .eyebrow{margin-bottom:14px;}
+@media (max-width:820px){
+  .place, .place.reverse{grid-template-columns:1fr;}
+  .place.reverse .place-img{order:0;}
+}
+
+.list-check{list-style:none; margin:0; padding:0;}
+.list-check li{padding-left:1.6em; position:relative; margin-bottom:.6em;}
+.list-check li::before{content:"—"; position:absolute; left:0; color:var(--gold);}
+
+/* ---------- Packages / pricing ---------- */
+.pkg-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+@media (max-width:900px){.pkg-grid{grid-template-columns:1fr;}}
+.pkg{
+  background:#fff; border:1px solid var(--line); padding:28px; display:flex; flex-direction:column;
+  position:relative;
+}
+.pkg.featured{border-color:var(--gold); box-shadow:var(--shadow);}
+.pkg.featured::before{
+  content:"Most booked"; position:absolute; top:-13px; left:24px;
+  background:var(--gold); color:var(--navy); font-family:var(--mono); font-size:.66rem;
+  letter-spacing:.08em; text-transform:uppercase; padding:5px 10px;
+}
+.pkg h3{font-size:1.3rem;}
+.pkg .price{font-family:var(--serif); font-size:2.1rem; margin:.2em 0;}
+.pkg .price span{font-family:var(--mono); font-size:.85rem; color:#666; font-weight:400;}
+.pkg ul{list-style:none; padding:0; margin:18px 0 24px; flex:1;}
+.pkg ul li{padding:8px 0; border-top:1px dashed var(--line); font-size:.92rem;}
+.pkg ul li:first-child{border-top:none;}
+
+/* ---------- Booking form ---------- */
+.booking{
+  background:var(--navy); color:var(--paper); padding:44px; border-radius:var(--radius);
+  display:grid; grid-template-columns:1fr 1fr; gap:36px;
+}
+@media (max-width:820px){.booking{grid-template-columns:1fr; padding:28px;}}
+.booking h3{color:#fff;}
+.field{margin-bottom:16px;}
+.field label{
+  display:block; font-family:var(--mono); font-size:.7rem; text-transform:uppercase;
+  letter-spacing:.08em; margin-bottom:6px; color:var(--gold-light);
+}
+.field input, .field select{
+  width:100%; padding:11px 12px; border:1px solid rgba(245,239,225,.3);
+  background:rgba(255,255,255,.06); color:#fff; font-family:var(--sans); font-size:.95rem;
+  border-radius:var(--radius);
+}
+.field input:focus, .field select:focus{outline:2px solid var(--gold); outline-offset:1px;}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.summary-box{background:rgba(255,255,255,.06); border:1px dashed rgba(245,239,225,.4); padding:18px; margin:18px 0;}
+.summary-row{display:flex; justify-content:space-between; padding:6px 0; font-size:.92rem;}
+.summary-row.total{border-top:1px solid rgba(245,239,225,.35); margin-top:8px; padding-top:12px; font-family:var(--serif); font-size:1.3rem;}
+.confirm-msg{
+  display:none; margin-top:16px; padding:14px 16px; background:rgba(201,154,61,.16);
+  border:1px solid var(--gold); font-size:.9rem;
+}
+.confirm-msg.show{display:block;}
+
+/* ---------- Footer ---------- */
+footer{background:var(--ink); color:#cfd6cf; padding:56px 0 26px;}
+.footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:36px; margin-bottom:40px;}
+@media (max-width:820px){.footer-grid{grid-template-columns:1fr 1fr;}}
+footer h4{color:#fff; font-family:var(--mono); font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; margin-bottom:16px;}
+footer ul{list-style:none; padding:0; margin:0;}
+footer li{margin-bottom:10px; font-size:.9rem;}
+footer a:hover{color:var(--gold-light);}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12); padding-top:20px; display:flex; justify-content:space-between;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.04em; color:#8b968f; flex-wrap:wrap; gap:10px;
+}
+
+/* utility */
+.mt-0{margin-top:0;}
+.center{text-align:center; margin-left:auto; margin-right:auto;}
+
+/* ---------- SPA page routing ---------- */
+.page{display:none;}
+.page.active{display:block;}
+.nav-links a.active{opacity:1; border-color:var(--gold);}
+.nav-links a.nav-cta.active{border-bottom:none !important;}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="#home" class="brand" data-nav-brand>Trepora<span class="dot">.</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+    <div class="nav-links">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#destinations" data-nav="destinations">Destinations</a>
+      <a href="#home-services" data-nav="home">Why Trepora</a>
+      <a href="#home-stories" data-nav="home">Stories</a>
+      <a href="#destinations" class="nav-cta" data-nav="destinations">Book a trip</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="page active" id="page-home" data-page="home">
+<section class="hero" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Oia-Santorini-Greece.jpg?width=1900');">
+  <div class="hero-inner">
+    <span class="eyebrow">Boutique travel agency, est. for the curious</span>
+    <h1>Journeys built around real places, real food, real people.</h1>
+    <p class="lead">Trepora designs small-group and private trips to six countries we know intimately — with licensed local guides, honest pricing, and itineraries that leave room to get pleasantly lost.</p>
+    <div class="hero-actions">
+      <a href="#destinations" class="btn btn-primary">Explore destinations →</a>
+      <a href="#home-services" class="btn btn-outline">How Trepora works</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="boarding-pass">
+    <div class="bp-item">
+      <div class="bp-label">Destinations</div>
+      <div class="bp-value">6 countries</div>
+    </div>
+    <div class="bp-item">
+      <div class="bp-label">Avg. group size</div>
+      <div class="bp-value">8 travelers</div>
+    </div>
+    <div class="bp-item">
+      <div class="bp-label">Guides</div>
+      <div class="bp-value">100% local</div>
+    </div>
+    <div class="bp-item">
+      <div class="bp-label">Support</div>
+      <div class="bp-value">24/7 on-trip</div>
+    </div>
+    <div class="bp-stub">Trepora / Boarding</div>
+  </div>
+</div>
+
+<section id="home-services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why travelers book with us</span>
+      <h2>A trip planned like a good itinerary, not a checklist.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="feature">
+        <div class="num">01 — Research</div>
+        <h3>Country guides you'll actually read</h3>
+        <p>Every destination page is written from real reporting on its landmarks, food, and culture — not filler copy. Know before you go.</p>
+      </div>
+      <div class="feature">
+        <div class="num">02 — Design</div>
+        <h3>Itineraries with breathing room</h3>
+        <p>We build in slow mornings and free afternoons alongside the must-sees, so the trip feels like travel, not a scavenger hunt.</p>
+      </div>
+      <div class="feature">
+        <div class="num">03 — Book</div>
+        <h3>Transparent, all-in pricing</h3>
+        <p>Every package on Trepora shows exactly what's included and the full price per traveler — reserve online in minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Where we go</span>
+      <h2>Six countries, chosen for depth over breadth.</h2>
+      <p>We'd rather know six places well than a hundred places shallowly. Each destination below has its own guide, its own local partners, and its own reservation desk.</p>
+    </div>
+    <div class="card-grid">
+
+      <a href="#france" class="postcard">
+        <div class="postcard-img">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tour_Eiffel_Wikimedia_Commons.jpg?width=900" alt="The Eiffel Tower in Paris, France">
+          <span class="stamp">FR</span>
+        </div>
+        <div class="postcard-body">
+          <span class="tagline">Paris · Loire · Provence</span>
+          <h3>France</h3>
+          <p>Grand museums, village markets, and pastry counters worth rearranging a morning for.</p>
+          <div class="postcard-foot"><span class="from">From <b>$1,690</b></span><span>Discover →</span></div>
+        </div>
+      </a>
+
+      <a href="#italy" class="postcard">
+        <div class="postcard-img">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_of_Rome,_Italy.jpg?width=900" alt="The Colosseum in Rome, Italy">
+          <span class="stamp">IT</span>
+        </div>
+        <div class="postcard-body">
+          <span class="tagline">Rome · Florence · Amalfi</span>
+          <h3>Italy</h3>
+          <p>Two thousand years of history, and the best plate of pasta you'll have all year.</p>
+          <div class="postcard-foot"><span class="from">From <b>$1,590</b></span><span>Discover →</span></div>
+        </div>
+      </a>
+
+      <a href="#japan" class="postcard">
+        <div class="postcard-img">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Fuji_from_Nihondaira.JPG?width=900" alt="Mount Fuji, Japan">
+          <span class="stamp">JP</span>
+        </div>
+        <div class="postcard-body">
+          <span class="tagline">Tokyo · Kyoto · Hakone</span>
+          <h3>Japan</h3>
+          <p>Neon cities, quiet temples, and Mount Fuji on a clear morning from the train.</p>
+          <div class="postcard-foot"><span class="from">From <b>$2,190</b></span><span>Discover →</span></div>
+        </div>
+      </a>
+
+      <a href="#morocco" class="postcard">
+        <div class="postcard-img">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chefchaouen_-_blue_city_in_Morocco.jpg?width=900" alt="The blue city of Chefchaouen, Morocco">
+          <span class="stamp">MA</span>
+        </div>
+        <div class="postcard-body">
+          <span class="tagline">Marrakech · Chefchaouen · Sahara</span>
+          <h3>Morocco</h3>
+          <p>Blue alleyways, souks that smell of saffron, and a night under Sahara stars.</p>
+          <div class="postcard-foot"><span class="from">From <b>$1,390</b></span><span>Discover →</span></div>
+        </div>
+      </a>
+
+      <a href="#greece" class="postcard">
+        <div class="postcard-img">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Oia-Santorini-Greece.jpg?width=900" alt="Oia village on Santorini, Greece">
+          <span class="stamp">GR</span>
+        </div>
+        <div class="postcard-body">
+          <span class="tagline">Athens · Santorini · Crete</span>
+          <h3>Greece</h3>
+          <p>Whitewashed villages over the Aegean, and ruins that rewrite what you know of history.</p>
+          <div class="postcard-foot"><span class="from">From <b>$1,540</b></span><span>Discover →</span></div>
+        </div>
+      </a>
+
+      <a href="#egypt" class="postcard">
+        <div class="postcard-img">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Great_Pyramid_of_Giza.jpg?width=900" alt="The Great Pyramid of Giza, Egypt">
+          <span class="stamp">EG</span>
+        </div>
+        <div class="postcard-body">
+          <span class="tagline">Cairo · Luxor · The Nile</span>
+          <h3>Egypt</h3>
+          <p>The last standing wonder of the ancient world, and a felucca sail at sunset on the Nile.</p>
+          <div class="postcard-foot"><span class="from">From <b>$1,450</b></span><span>Discover →</span></div>
+        </div>
+      </a>
+
+    </div>
+    <p class="center" style="margin-top:40px;"><a href="#destinations" class="btn btn-dark">See all destinations</a></p>
+  </div>
+</section>
+
+<section id="home-stories" class="bg-navy">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--gold-light);">From recent travelers</span>
+      <h2>What it's like to travel with Trepora</h2>
+    </div>
+    <div class="quote-grid">
+      <div class="quote">
+        <p>Our guide in Kyoto knew which temple gardens would be empty at 7am. That's the kind of detail you can't get from a guidebook.</p>
+        <div class="who">— Priya N., Japan Explorer package</div>
+      </div>
+      <div class="quote">
+        <p>The Sahara overnight was the highlight of our year. Trepora's team handled every transfer without a single hitch.</p>
+        <div class="who">— Marcus T., Morocco Complete package</div>
+      </div>
+      <div class="quote">
+        <p>Loved that the itinerary had free afternoons. We found our own favorite trattoria in Trastevere because of it.</p>
+        <div class="who">— The Alvarez family, Italy Classic package</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="route"><span>Ready when you are</span><span class="line"></span><span>Reserve in minutes</span></div>
+    <div class="section-head" style="max-width:720px;">
+      <h2>Pick a country, pick a package, and hold your dates today.</h2>
+      <p>Every destination has live pricing and a reservation form on its page — no back-and-forth quotes required.</p>
+    </div>
+    <a href="#destinations" class="btn btn-primary">Browse all destinations →</a>
+  </div>
+</section>
+
+
+</section>
+
+<section class="page" id="page-destinations" data-page="destinations">
+<section class="hero" style="min-height:52vh; background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Great_Pyramid_of_Giza.jpg?width=1900');">
+  <div class="hero-inner">
+    <span class="eyebrow">All destinations</span>
+    <h1 style="max-width:16ch;">Six countries. Click a country, meet the country.</h1>
+    <p class="lead">Every card below opens a full destination page — famous places, famous food, and a live reservation desk with real prices.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="card-grid">
+
+      <a href="#france" class="postcard">
+        <div class="postcard-img">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tour_Eiffel_Wikimedia_Commons.jpg?width=900" alt="The Eiffel Tower in Paris, France">
+          <span class="stamp">FR</span>
+        </div>
+        <div class="postcard-body">
+          <span class="tagline">Paris · Loire · Provence</span>
+          <h3>France</h3>
+          <p>Grand museums, village markets, and pastry counters worth rearranging a morning for.</p>
+          <div class="postcard-foot"><span class="from">From <b>$1,690</b></span><span>Discover →</span></div>
+        </div>
+      </a>
+
+      <a href="#italy" class="postcard">
+        <div class="postcard-img">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_of_Rome,_Italy.jpg?width=900" alt="The Colosseum in Rome, Italy">
+          <span class="stamp">IT</span>
+        </div>
+        <div class="postcard-body">
+          <span class="tagline">Rome · Florence · Amalfi</span>
+          <h3>Italy</h3>
+          <p>Two thousand years of history, and the best plate of pasta you'll have all year.</p>
+          <div class="postcard-foot"><span class="from">From <b>$1,590</b></span><span>Discover →</span></div>
+        </div>
+      </a>
+
+      <a href="#japan" class="postcard">
+        <div class="postcard-img">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Fuji_from_Nihondaira.JPG?width=900" alt="Mount Fuji, Japan">
+          <span class="stamp">JP</span>
+        </div>
+        <div class="postcard-body">
+          <span class="tagline">Tokyo · Kyoto · Hakone</span>
+          <h3>Japan</h3>
+          <p>Neon cities, quiet temples, and Mount Fuji on a clear morning from the train.</p>
+          <div class="postcard-foot"><span class="from">From <b>$2,190</b></span><span>Discover →</span></div>
+        </div>
+      </a>
+
+      <a href="#morocco" class="postcard">
+        <div class="postcard-img">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chefchaouen_-_blue_city_in_Morocco.jpg?width=900" alt="The blue city of Chefchaouen, Morocco">
+          <span class="stamp">MA</span>
+        </div>
+        <div class="postcard-body">
+          <span class="tagline">Marrakech · Chefchaouen · Sahara</span>
+          <h3>Morocco</h3>
+          <p>Blue alleyways, souks that smell of saffron, and a night under Sahara stars.</p>
+          <div class="postcard-foot"><span class="from">From <b>$1,390</b></span><span>Discover →</span></div>
+        </div>
+      </a>
+
+      <a href="#greece" class="postcard">
+        <div class="postcard-img">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Oia-Santorini-Greece.jpg?width=900" alt="Oia village on Santorini, Greece">
+          <span class="stamp">GR</span>
+        </div>
+        <div class="postcard-body">
+          <span class="tagline">Athens · Santorini · Crete</span>
+          <h3>Greece</h3>
+          <p>Whitewashed villages over the Aegean, and ruins that rewrite what you know of history.</p>
+          <div class="postcard-foot"><span class="from">From <b>$1,540</b></span><span>Discover →</span></div>
+        </div>
+      </a>
+
+      <a href="#egypt" class="postcard">
+        <div class="postcard-img">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Great_Pyramid_of_Giza.jpg?width=900" alt="The Great Pyramid of Giza, Egypt">
+          <span class="stamp">EG</span>
+        </div>
+        <div class="postcard-body">
+          <span class="tagline">Cairo · Luxor · The Nile</span>
+          <h3>Egypt</h3>
+          <p>The last standing wonder of the ancient world, and a felucca sail at sunset on the Nile.</p>
+          <div class="postcard-foot"><span class="from">From <b>$1,450</b></span><span>Discover →</span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+</section>
+
+<section class="page" id="page-france" data-page="france">
+<section class="hero" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Tour_Eiffel_Wikimedia_Commons.jpg?width=1900');">
+  <div class="hero-inner">
+    <span class="eyebrow">Destination 01 · Western Europe</span>
+    <h1>France</h1>
+    <p class="lead">From the Eiffel Tower at dusk to a boulangerie counter in a village whose name you'll mispronounce for years — France rewards travelers who slow down.</p>
+    <div class="hero-actions">
+      <a href="#france-reserve" class="btn btn-primary">Check prices & reserve</a>
+      <a href="#france-places" class="btn btn-outline">See famous places</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="boarding-pass">
+    <div class="bp-item"><div class="bp-label">Capital</div><div class="bp-value">Paris</div></div>
+    <div class="bp-item"><div class="bp-label">Language</div><div class="bp-value">French</div></div>
+    <div class="bp-item"><div class="bp-label">Currency</div><div class="bp-value">Euro (€)</div></div>
+    <div class="bp-item"><div class="bp-label">Best time to visit</div><div class="bp-value">Apr – Jun, Sep – Oct</div></div>
+    <div class="bp-stub">FR / Trepora</div>
+  </div>
+</div>
+
+<section id="france-places">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Famous places</span>
+      <h2>What you'll actually go see</h2>
+    </div>
+
+    <div class="place">
+      <div class="place-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tour_Eiffel_Wikimedia_Commons.jpg?width=1000" alt="The Eiffel Tower, Paris">
+      </div>
+      <div class="place-text">
+        <span class="eyebrow">Paris, 7th arrondissement</span>
+        <h3>The Eiffel Tower</h3>
+        <p>Built by Gustave Eiffel for the 1889 World's Fair and originally intended as a temporary centerpiece, the tower stood as the tallest structure on Earth for 40 years. Today it welcomes over six million visitors annually, and the light show that sparkles for five minutes on the hour is worth timing your evening around.</p>
+        <ul class="list-check">
+          <li>Best viewed at golden hour from Trocadéro across the Seine</li>
+          <li>Skip-the-line summit access included in our Classic and Grand Tour packages</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="place reverse">
+      <div class="place-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Louvre_Museum_Wikimedia_Commons.jpg?width=1000" alt="The Louvre Museum and Pyramid, Paris">
+      </div>
+      <div class="place-text">
+        <span class="eyebrow">Paris, 1st arrondissement</span>
+        <h3>The Louvre</h3>
+        <p>The world's most visited museum occupies a former royal palace on the Seine, its glass pyramid entrance added in 1989. Beyond the Mona Lisa, the collection spans Egyptian antiquities, Napoleonic apartments, and more Renaissance painting than a single day can honestly cover.</p>
+        <ul class="list-check">
+          <li>We book timed-entry tickets in advance so your morning isn't spent in line</li>
+          <li>Our guides route you against the crowd flow toward the quieter wings</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <p style="margin-top:-10px;"><strong>Also on the itinerary:</strong> the Palace of Versailles and its mirrored Hall of Mirrors, the hilltop basilica of Sacré-Cœur in Montmartre, and — for our Loire Valley add-on — the fairy-tale châteaux of Chambord and Chenonceau.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-alt">
+  <div class="container">
+    <div class="place" style="margin-bottom:0;">
+      <div class="place-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Croissant,_cross_section.jpg?width=1000" alt="A French croissant, cross-section showing the laminated layers">
+      </div>
+      <div class="place-text">
+        <span class="eyebrow">Famous food</span>
+        <h3>The croissant, and the boulangerie culture around it</h3>
+        <p>The modern croissant's laminated, buttery dough was formalized by French baker Sylvain Claudius Goy in 1915, evolved from the Austrian kipferl. Made properly, it should shatter into distinct flaky layers rather than compress. In France, the croissant is a formally recognized national culinary product and the anchor of a daily breakfast ritual.</p>
+        <ul class="list-check">
+          <li>We arrange a hands-on pastry class with a working Parisian boulanger</li>
+          <li>Beyond pastry: expect market visits for cheese, charcuterie, and regional wine tastings in Provence</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="france-reserve">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Packages & pricing</span>
+      <h2>Choose a France package</h2>
+      <p>Prices are per traveler, land-only (flights not included), based on double occupancy.</p>
+    </div>
+
+    <div class="pkg-grid">
+      <div class="pkg">
+        <h3>Paris Weekender</h3>
+        <div class="price">$1,690 <span>/ 4 days</span></div>
+        <ul>
+          <li>3 nights, central Paris hotel</li>
+          <li>Skip-the-line Eiffel Tower + Louvre</li>
+          <li>Seine river dinner cruise</li>
+          <li>Daily breakfast</li>
+        </ul>
+        <button class="btn btn-dark btn-block pkg-pick" data-pkg="Paris Weekender" data-price="1690">Select package</button>
+      </div>
+      <div class="pkg featured">
+        <h3>Classic France</h3>
+        <div class="price">$2,450 <span>/ 8 days</span></div>
+        <ul>
+          <li>Paris (4 nights) + Loire Valley (3 nights)</li>
+          <li>Château Chambord & Chenonceau</li>
+          <li>Pastry-making class with a local baker</li>
+          <li>Private guide throughout</li>
+        </ul>
+        <button class="btn btn-primary btn-block pkg-pick" data-pkg="Classic France" data-price="2450">Select package</button>
+      </div>
+      <div class="pkg">
+        <h3>Grand Tour: Paris & Provence</h3>
+        <div class="price">$3,190 <span>/ 11 days</span></div>
+        <ul>
+          <li>Paris, Loire Valley, and Provence</li>
+          <li>Versailles private morning access</li>
+          <li>Wine tasting in Côtes du Rhône</li>
+          <li>All regional train travel included</li>
+        </ul>
+        <button class="btn btn-dark btn-block pkg-pick" data-pkg="Grand Tour: Paris & Provence" data-price="3190">Select package</button>
+      </div>
+    </div>
+
+    <div class="booking" style="margin-top:48px;">
+      <div>
+        <span class="eyebrow" style="color:var(--gold-light);">Reservation desk</span>
+        <h3>Hold your dates</h3>
+        <p style="color:#d8dfe6;">No payment is taken now — this holds your spot and a Trepora trip designer will confirm details within one business day.</p>
+        <div class="summary-box">
+          <div class="summary-row"><span>Package</span><span id="france-pkg-name-display">Classic France</span></div>
+          <div class="summary-row"><span>Price per traveler</span><span id="france-summary-price">$2,450</span></div>
+          <div class="summary-row"><span>Travelers</span><span id="france-summary-travelers">2</span></div>
+          <div class="summary-row total"><span>Estimated total</span><span id="france-summary-total">$4,900</span></div>
+        </div>
+      </div>
+      <form id="france-booking-form">
+        <div class="field">
+          <label for="pkg-select">Package</label>
+          <select id="france-pkg-select" name="package">
+            <option value="Paris Weekender" data-price="1690">Paris Weekender — $1,690</option>
+            <option value="Classic France" data-price="2450" selected>Classic France — $2,450</option>
+            <option value="Grand Tour: Paris &amp; Provence" data-price="3190">Grand Tour: Paris &amp; Provence — $3,190</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="departure-date">Preferred departure</label>
+            <input type="date" id="france-departure-date" required>
+          </div>
+          <div class="field">
+            <label for="travelers">Travelers</label>
+            <input type="number" id="france-travelers" min="1" max="12" value="2" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input type="text" id="france-full-name" placeholder="Jordan Rivera" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="france-email" placeholder="you@example.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Hold my reservation</button>
+        <div class="confirm-msg" id="france-confirm-msg">
+          Thanks, <span id="france-confirm-name">traveler</span> — your reservation code is <strong id="france-confirm-code">TRP-XXXXX</strong>. A trip designer will email you within one business day to confirm dates and take a deposit.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+</section>
+
+<section class="page" id="page-italy" data-page="italy">
+<section class="hero" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_of_Rome,_Italy.jpg?width=1900');">
+  <div class="hero-inner">
+    <span class="eyebrow">Destination 02 · Southern Europe</span>
+    <h1>Italy</h1>
+    <p class="lead">Two thousand years of empire and art, followed by the best plate of pasta you will eat this year. Rome, Florence, and the Amalfi coast, done properly.</p>
+    <div class="hero-actions">
+      <a href="#italy-reserve" class="btn btn-primary">Check prices & reserve</a>
+      <a href="#italy-places" class="btn btn-outline">See famous places</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="boarding-pass">
+    <div class="bp-item"><div class="bp-label">Capital</div><div class="bp-value">Rome</div></div>
+    <div class="bp-item"><div class="bp-label">Language</div><div class="bp-value">Italian</div></div>
+    <div class="bp-item"><div class="bp-label">Currency</div><div class="bp-value">Euro (€)</div></div>
+    <div class="bp-item"><div class="bp-label">Best time to visit</div><div class="bp-value">Apr – Jun, Sep – Oct</div></div>
+    <div class="bp-stub">IT / Trepora</div>
+  </div>
+</div>
+
+<section id="italy-places">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Famous places</span>
+      <h2>What you'll actually go see</h2>
+    </div>
+
+    <div class="place">
+      <div class="place-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_of_Rome,_Italy.jpg?width=1000" alt="The Colosseum, Rome">
+      </div>
+      <div class="place-text">
+        <span class="eyebrow">Rome, Piazza del Colosseo</span>
+        <h3>The Colosseum</h3>
+        <p>Completed under the Flavian emperors around 80 AD, this amphitheater once held tens of thousands of spectators for gladiatorial contests. Nearly two millennia of earthquakes and stone-robbing have left it partially ruined, but the arena floor's substructure — the hypogeum where fighters and animals waited — is still visible today.</p>
+        <ul class="list-check">
+          <li>We book timed entry with underground hypogeum access, which sells out weeks ahead in summer</li>
+          <li>Paired on the same morning with the adjoining Roman Forum and Palatine Hill</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <p style="margin-top:-10px;"><strong>Also on the itinerary:</strong> Michelangelo's Sistine Chapel ceiling and St. Peter's Basilica in Vatican City, the Duomo and Uffizi Gallery in Florence, and — on our Grand Tour — the cliffside villages of the Amalfi Coast and a boat trip past Capri.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-alt">
+  <div class="container">
+    <div class="place" style="margin-bottom:0;">
+      <div class="place-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Italian_food.JPG?width=1000" alt="A spread of Italian cuisine including pizza, pasta and espresso">
+      </div>
+      <div class="place-text">
+        <span class="eyebrow">Famous food</span>
+        <h3>Pizza, pasta, and the regional table</h3>
+        <p>Italian cuisine is deeply regional — the Neapolitan pizza you get in Naples bears little resemblance to a Roman pizza al taglio, and pasta shapes are traditionally paired with specific sauces developed in specific provinces. A proper Italian meal moves through courses: antipasto, primo (usually pasta), secondo (meat or fish), and dolce.</p>
+        <ul class="list-check">
+          <li>We arrange a pasta-making lesson with a Roman nonna in her own kitchen</li>
+          <li>Wine tastings in Chianti are built into our Classic and Grand Tour packages</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="italy-reserve">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Packages & pricing</span>
+      <h2>Choose an Italy package</h2>
+      <p>Prices are per traveler, land-only (flights not included), based on double occupancy.</p>
+    </div>
+
+    <div class="pkg-grid">
+      <div class="pkg">
+        <h3>Roman Holiday</h3>
+        <div class="price">$1,590 <span>/ 4 days</span></div>
+        <ul>
+          <li>3 nights, central Rome hotel</li>
+          <li>Colosseum + Vatican timed entry</li>
+          <li>Trastevere food walking tour</li>
+          <li>Daily breakfast</li>
+        </ul>
+        <button class="btn btn-dark btn-block pkg-pick" data-pkg="Roman Holiday" data-price="1590">Select package</button>
+      </div>
+      <div class="pkg featured">
+        <h3>Classic Italy</h3>
+        <div class="price">$2,690 <span>/ 9 days</span></div>
+        <ul>
+          <li>Rome (3 nights) + Florence (3 nights) + Cinque Terre (2 nights)</li>
+          <li>Uffizi Gallery private morning entry</li>
+          <li>Pasta-making class in Rome</li>
+          <li>High-speed train travel included</li>
+        </ul>
+        <button class="btn btn-primary btn-block pkg-pick" data-pkg="Classic Italy" data-price="2690">Select package</button>
+      </div>
+      <div class="pkg">
+        <h3>Grand Tour: Rome to Amalfi</h3>
+        <div class="price">$3,450 <span>/ 12 days</span></div>
+        <ul>
+          <li>Rome, Florence, and the Amalfi Coast</li>
+          <li>Boat day trip to Capri</li>
+          <li>Chianti wine region tasting</li>
+          <li>Private guide throughout</li>
+        </ul>
+        <button class="btn btn-dark btn-block pkg-pick" data-pkg="Grand Tour: Rome to Amalfi" data-price="3450">Select package</button>
+      </div>
+    </div>
+
+    <div class="booking" style="margin-top:48px;">
+      <div>
+        <span class="eyebrow" style="color:var(--gold-light);">Reservation desk</span>
+        <h3>Hold your dates</h3>
+        <p style="color:#d8dfe6;">No payment is taken now — this holds your spot and a Trepora trip designer will confirm details within one business day.</p>
+        <div class="summary-box">
+          <div class="summary-row"><span>Package</span><span id="italy-pkg-name-display">Classic Italy</span></div>
+          <div class="summary-row"><span>Price per traveler</span><span id="italy-summary-price">$2,690</span></div>
+          <div class="summary-row"><span>Travelers</span><span id="italy-summary-travelers">2</span></div>
+          <div class="summary-row total"><span>Estimated total</span><span id="italy-summary-total">$5,380</span></div>
+        </div>
+      </div>
+      <form id="italy-booking-form">
+        <div class="field">
+          <label for="pkg-select">Package</label>
+          <select id="italy-pkg-select" name="package">
+            <option value="Roman Holiday" data-price="1590">Roman Holiday — $1,590</option>
+            <option value="Classic Italy" data-price="2690" selected>Classic Italy — $2,690</option>
+            <option value="Grand Tour: Rome to Amalfi" data-price="3450">Grand Tour: Rome to Amalfi — $3,450</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="departure-date">Preferred departure</label>
+            <input type="date" id="italy-departure-date" required>
+          </div>
+          <div class="field">
+            <label for="travelers">Travelers</label>
+            <input type="number" id="italy-travelers" min="1" max="12" value="2" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input type="text" id="italy-full-name" placeholder="Jordan Rivera" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="italy-email" placeholder="you@example.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Hold my reservation</button>
+        <div class="confirm-msg" id="italy-confirm-msg">
+          Thanks, <span id="italy-confirm-name">traveler</span> — your reservation code is <strong id="italy-confirm-code">TRP-XXXXX</strong>. A trip designer will email you within one business day to confirm dates and take a deposit.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+</section>
+
+<section class="page" id="page-japan" data-page="japan">
+<section class="hero" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Fuji_from_Nihondaira.JPG?width=1900');">
+  <div class="hero-inner">
+    <span class="eyebrow">Destination 03 · East Asia</span>
+    <h1>Japan</h1>
+    <p class="lead">Neon-lit Tokyo crossings, moss gardens in Kyoto that have stood for centuries, and Mount Fuji watching over it all on a clear morning.</p>
+    <div class="hero-actions">
+      <a href="#japan-reserve" class="btn btn-primary">Check prices & reserve</a>
+      <a href="#japan-places" class="btn btn-outline">See famous places</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="boarding-pass">
+    <div class="bp-item"><div class="bp-label">Capital</div><div class="bp-value">Tokyo</div></div>
+    <div class="bp-item"><div class="bp-label">Language</div><div class="bp-value">Japanese</div></div>
+    <div class="bp-item"><div class="bp-label">Currency</div><div class="bp-value">Yen (¥)</div></div>
+    <div class="bp-item"><div class="bp-label">Best time to visit</div><div class="bp-value">Mar – May, Oct – Nov</div></div>
+    <div class="bp-stub">JP / Trepora</div>
+  </div>
+</div>
+
+<section id="japan-places">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Famous places</span>
+      <h2>What you'll actually go see</h2>
+    </div>
+
+    <div class="place">
+      <div class="place-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Fuji_from_Nihondaira.JPG?width=1000" alt="Mount Fuji seen from Nihondaira, Japan">
+      </div>
+      <div class="place-text">
+        <span class="eyebrow">Shizuoka / Yamanashi border</span>
+        <h3>Mount Fuji</h3>
+        <p>At 3,776 meters, Japan's tallest peak is an active stratovolcano that last erupted in 1707 and is considered one of the country's three sacred mountains. UNESCO listed it as a World Heritage cultural site in 2013 for its role in art and pilgrimage rather than its geology. Clear views are far from guaranteed — the mountain hides behind cloud most summer afternoons.</p>
+        <ul class="list-check">
+          <li>We schedule the Hakone leg with a morning ropeway ride for the best odds of a clear view</li>
+          <li>Includes a stay at a traditional ryokan with an onsen hot-spring bath</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <p style="margin-top:-10px;"><strong>Also on the itinerary:</strong> Tokyo's Shibuya Crossing and Senso-ji Temple in Asakusa, Kyoto's Fushimi Inari shrine with its thousands of vermilion torii gates, and the bamboo grove at Arashiyama.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-alt">
+  <div class="container">
+    <div class="place" style="margin-bottom:0;">
+      <div class="place-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Salmon_nigiri_sushi.jpg?width=1000" alt="Salmon nigiri sushi">
+      </div>
+      <div class="place-text">
+        <span class="eyebrow">Famous food</span>
+        <h3>Sushi, and Japan's precision food culture</h3>
+        <p>Modern nigiri-zushi — hand-pressed rice topped with fish — took its recognizable form in early 19th-century Edo (now Tokyo) as a fast food sold from street stalls, a far cry from its current reputation for formality. The best sushi counters still prize the rice as much as the fish, seasoned with vinegar and served at body temperature.</p>
+        <ul class="list-check">
+          <li>We book an early-morning visit to a Tokyo fish market followed by a sushi breakfast</li>
+          <li>A kaiseki multi-course dinner is included on our Classic and Grand Tour packages</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="japan-reserve">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Packages & pricing</span>
+      <h2>Choose a Japan package</h2>
+      <p>Prices are per traveler, land-only (flights not included), based on double occupancy.</p>
+    </div>
+
+    <div class="pkg-grid">
+      <div class="pkg">
+        <h3>Tokyo Immersion</h3>
+        <div class="price">$2,190 <span>/ 5 days</span></div>
+        <ul>
+          <li>4 nights, central Tokyo hotel</li>
+          <li>Tsukiji Outer Market sushi breakfast</li>
+          <li>Shibuya & Asakusa guided walk</li>
+          <li>JR pass for local transit</li>
+        </ul>
+        <button class="btn btn-dark btn-block pkg-pick" data-pkg="Tokyo Immersion" data-price="2190">Select package</button>
+      </div>
+      <div class="pkg featured">
+        <h3>Classic Japan</h3>
+        <div class="price">$3,290 <span>/ 10 days</span></div>
+        <ul>
+          <li>Tokyo (4 nights) + Hakone (2 nights) + Kyoto (3 nights)</li>
+          <li>Ryokan stay with private onsen</li>
+          <li>Fushimi Inari & Arashiyama bamboo grove</li>
+          <li>Bullet train travel included</li>
+        </ul>
+        <button class="btn btn-primary btn-block pkg-pick" data-pkg="Classic Japan" data-price="3290">Select package</button>
+      </div>
+      <div class="pkg">
+        <h3>Grand Tour: Tokyo to Osaka</h3>
+        <div class="price">$4,150 <span>/ 13 days</span></div>
+        <ul>
+          <li>Tokyo, Hakone, Kyoto, and Osaka</li>
+          <li>Kaiseki dinner with a local chef</li>
+          <li>Nara deer park day trip</li>
+          <li>Private guide throughout</li>
+        </ul>
+        <button class="btn btn-dark btn-block pkg-pick" data-pkg="Grand Tour: Tokyo to Osaka" data-price="4150">Select package</button>
+      </div>
+    </div>
+
+    <div class="booking" style="margin-top:48px;">
+      <div>
+        <span class="eyebrow" style="color:var(--gold-light);">Reservation desk</span>
+        <h3>Hold your dates</h3>
+        <p style="color:#d8dfe6;">No payment is taken now — this holds your spot and a Trepora trip designer will confirm details within one business day.</p>
+        <div class="summary-box">
+          <div class="summary-row"><span>Package</span><span id="japan-pkg-name-display">Classic Japan</span></div>
+          <div class="summary-row"><span>Price per traveler</span><span id="japan-summary-price">$3,290</span></div>
+          <div class="summary-row"><span>Travelers</span><span id="japan-summary-travelers">2</span></div>
+          <div class="summary-row total"><span>Estimated total</span><span id="japan-summary-total">$6,580</span></div>
+        </div>
+      </div>
+      <form id="japan-booking-form">
+        <div class="field">
+          <label for="pkg-select">Package</label>
+          <select id="japan-pkg-select" name="package">
+            <option value="Tokyo Immersion" data-price="2190">Tokyo Immersion — $2,190</option>
+            <option value="Classic Japan" data-price="3290" selected>Classic Japan — $3,290</option>
+            <option value="Grand Tour: Tokyo to Osaka" data-price="4150">Grand Tour: Tokyo to Osaka — $4,150</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="departure-date">Preferred departure</label>
+            <input type="date" id="japan-departure-date" required>
+          </div>
+          <div class="field">
+            <label for="travelers">Travelers</label>
+            <input type="number" id="japan-travelers" min="1" max="12" value="2" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input type="text" id="japan-full-name" placeholder="Jordan Rivera" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="japan-email" placeholder="you@example.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Hold my reservation</button>
+        <div class="confirm-msg" id="japan-confirm-msg">
+          Thanks, <span id="japan-confirm-name">traveler</span> — your reservation code is <strong id="japan-confirm-code">TRP-XXXXX</strong>. A trip designer will email you within one business day to confirm dates and take a deposit.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+</section>
+
+<section class="page" id="page-morocco" data-page="morocco">
+<section class="hero" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Chefchaouen_-_blue_city_in_Morocco.jpg?width=1900');">
+  <div class="hero-inner">
+    <span class="eyebrow">Destination 04 · North Africa</span>
+    <h1>Morocco</h1>
+    <p class="lead">Blue-washed mountain alleys, souks thick with the smell of saffron and leather, and a night of Sahara stars unlike anything a city sky can offer.</p>
+    <div class="hero-actions">
+      <a href="#morocco-reserve" class="btn btn-primary">Check prices & reserve</a>
+      <a href="#morocco-places" class="btn btn-outline">See famous places</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="boarding-pass">
+    <div class="bp-item"><div class="bp-label">Capital</div><div class="bp-value">Rabat</div></div>
+    <div class="bp-item"><div class="bp-label">Language</div><div class="bp-value">Arabic, French</div></div>
+    <div class="bp-item"><div class="bp-label">Currency</div><div class="bp-value">Dirham (MAD)</div></div>
+    <div class="bp-item"><div class="bp-label">Best time to visit</div><div class="bp-value">Mar – May, Sep – Nov</div></div>
+    <div class="bp-stub">MA / Trepora</div>
+  </div>
+</div>
+
+<section id="morocco-places">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Famous places</span>
+      <h2>What you'll actually go see</h2>
+    </div>
+
+    <div class="place">
+      <div class="place-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chefchaouen_-_blue_city_in_Morocco.jpg?width=1000" alt="The blue-painted streets of Chefchaouen, Morocco">
+      </div>
+      <div class="place-text">
+        <span class="eyebrow">Rif Mountains, northern Morocco</span>
+        <h3>Chefchaouen, the Blue City</h3>
+        <p>Founded in 1471 as a small fortress, Chefchaouen's buildings began to be painted in shades of blue in the 1930s, reportedly by Jewish refugees for whom blue held religious significance. The tradition stuck, and today the entire old medina — walls, stairs, doorframes — is washed in blue, creating some of the most photographed alleyways in North Africa.</p>
+        <ul class="list-check">
+          <li>We visit early morning before the medina's day-trip crowds arrive from Fes</li>
+          <li>Includes a stop at a local weaving cooperative supporting Rif mountain artisans</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <p style="margin-top:-10px;"><strong>Also on the itinerary:</strong> the maze-like souks and Jemaa el-Fnaa square in Marrakech, the Ben Youssef Madrasa's tiled courtyards, and — on our Grand Tour — a camel trek and overnight desert camp in the Sahara's Erg Chebbi dunes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-alt">
+  <div class="container">
+    <div class="place" style="margin-bottom:0;">
+      <div class="place-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moroccan_tagine.jpg?width=1000" alt="A traditional Moroccan tagine dish">
+      </div>
+      <div class="place-text">
+        <span class="eyebrow">Famous food</span>
+        <h3>Tagine, and the communal Moroccan table</h3>
+        <p>Named for the conical clay pot it's slow-cooked in, tagine developed as a practical dish for nomadic and rural cooking — the pot's shape traps steam and returns moisture to the food, tenderizing meat over low heat with minimal water. Common versions include chicken with preserved lemon and olives, or lamb with prunes and almonds.</p>
+        <ul class="list-check">
+          <li>We arrange a home-cooked tagine lunch with a family in the Marrakech medina</li>
+          <li>Mint tea service — poured from height, three times, per tradition — is part of every stop</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="morocco-reserve">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Packages & pricing</span>
+      <h2>Choose a Morocco package</h2>
+      <p>Prices are per traveler, land-only (flights not included), based on double occupancy.</p>
+    </div>
+
+    <div class="pkg-grid">
+      <div class="pkg">
+        <h3>Marrakech Escape</h3>
+        <div class="price">$1,390 <span>/ 4 days</span></div>
+        <ul>
+          <li>3 nights, riad stay in the medina</li>
+          <li>Jemaa el-Fnaa & souk guided walk</li>
+          <li>Home-cooked tagine lunch</li>
+          <li>Daily breakfast</li>
+        </ul>
+        <button class="btn btn-dark btn-block pkg-pick" data-pkg="Marrakech Escape" data-price="1390">Select package</button>
+      </div>
+      <div class="pkg featured">
+        <h3>Classic Morocco</h3>
+        <div class="price">$2,250 <span>/ 8 days</span></div>
+        <ul>
+          <li>Marrakech (3 nights) + Chefchaouen (2 nights) + Fes (2 nights)</li>
+          <li>Weaving cooperative visit in the Rif Mountains</li>
+          <li>Ben Youssef Madrasa & Fes tanneries</li>
+          <li>Private driver throughout</li>
+        </ul>
+        <button class="btn btn-primary btn-block pkg-pick" data-pkg="Classic Morocco" data-price="2250">Select package</button>
+      </div>
+      <div class="pkg">
+        <h3>Grand Tour: Cities & Sahara</h3>
+        <div class="price">$2,890 <span>/ 11 days</span></div>
+        <ul>
+          <li>Marrakech, Chefchaouen, Fes, and the Sahara</li>
+          <li>Overnight desert camp with camel trek</li>
+          <li>Atlas Mountains Berber village visit</li>
+          <li>Private guide and driver throughout</li>
+        </ul>
+        <button class="btn btn-dark btn-block pkg-pick" data-pkg="Grand Tour: Cities & Sahara" data-price="2890">Select package</button>
+      </div>
+    </div>
+
+    <div class="booking" style="margin-top:48px;">
+      <div>
+        <span class="eyebrow" style="color:var(--gold-light);">Reservation desk</span>
+        <h3>Hold your dates</h3>
+        <p style="color:#d8dfe6;">No payment is taken now — this holds your spot and a Trepora trip designer will confirm details within one business day.</p>
+        <div class="summary-box">
+          <div class="summary-row"><span>Package</span><span id="morocco-pkg-name-display">Classic Morocco</span></div>
+          <div class="summary-row"><span>Price per traveler</span><span id="morocco-summary-price">$2,250</span></div>
+          <div class="summary-row"><span>Travelers</span><span id="morocco-summary-travelers">2</span></div>
+          <div class="summary-row total"><span>Estimated total</span><span id="morocco-summary-total">$4,500</span></div>
+        </div>
+      </div>
+      <form id="morocco-booking-form">
+        <div class="field">
+          <label for="pkg-select">Package</label>
+          <select id="morocco-pkg-select" name="package">
+            <option value="Marrakech Escape" data-price="1390">Marrakech Escape — $1,390</option>
+            <option value="Classic Morocco" data-price="2250" selected>Classic Morocco — $2,250</option>
+            <option value="Grand Tour: Cities & Sahara" data-price="2890">Grand Tour: Cities & Sahara — $2,890</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="departure-date">Preferred departure</label>
+            <input type="date" id="morocco-departure-date" required>
+          </div>
+          <div class="field">
+            <label for="travelers">Travelers</label>
+            <input type="number" id="morocco-travelers" min="1" max="12" value="2" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input type="text" id="morocco-full-name" placeholder="Jordan Rivera" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="morocco-email" placeholder="you@example.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Hold my reservation</button>
+        <div class="confirm-msg" id="morocco-confirm-msg">
+          Thanks, <span id="morocco-confirm-name">traveler</span> — your reservation code is <strong id="morocco-confirm-code">TRP-XXXXX</strong>. A trip designer will email you within one business day to confirm dates and take a deposit.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+</section>
+
+<section class="page" id="page-greece" data-page="greece">
+<section class="hero" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Oia-Santorini-Greece.jpg?width=1900');">
+  <div class="hero-inner">
+    <span class="eyebrow">Destination 05 · Mediterranean</span>
+    <h1>Greece</h1>
+    <p class="lead">Whitewashed villages perched over a caldera, ruins that rewrite what you thought you knew of history, and a taverna table by the water at sunset.</p>
+    <div class="hero-actions">
+      <a href="#greece-reserve" class="btn btn-primary">Check prices & reserve</a>
+      <a href="#greece-places" class="btn btn-outline">See famous places</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="boarding-pass">
+    <div class="bp-item"><div class="bp-label">Capital</div><div class="bp-value">Athens</div></div>
+    <div class="bp-item"><div class="bp-label">Language</div><div class="bp-value">Greek</div></div>
+    <div class="bp-item"><div class="bp-label">Currency</div><div class="bp-value">Euro (€)</div></div>
+    <div class="bp-item"><div class="bp-label">Best time to visit</div><div class="bp-value">May – Jun, Sep</div></div>
+    <div class="bp-stub">GR / Trepora</div>
+  </div>
+</div>
+
+<section id="greece-places">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Famous places</span>
+      <h2>What you'll actually go see</h2>
+    </div>
+
+    <div class="place">
+      <div class="place-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Oia-Santorini-Greece.jpg?width=1000" alt="The village of Oia on Santorini, Greece">
+      </div>
+      <div class="place-text">
+        <span class="eyebrow">Oia, Santorini</span>
+        <h3>Santorini's caldera villages</h3>
+        <p>Santorini's dramatic cliffs are the rim of a caldera formed by one of the largest volcanic eruptions in recorded history, around 1600 BC — an event some scholars connect to the Atlantis legend. The village of Oia, at the island's northern tip, is famous for its blue-domed churches and a sunset that draws crowds to the castle ruins every evening.</p>
+        <ul class="list-check">
+          <li>We stay in Fira or Imerovigli rather than Oia itself, for better value with the same caldera view</li>
+          <li>Includes a sunset catamaran sail past the volcanic islet of Nea Kameni</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <p style="margin-top:-10px;"><strong>Also on the itinerary:</strong> the Acropolis and Parthenon overlooking Athens, the Ancient Agora, and — on our Grand Tour — the Palace of Knossos on Crete, center of the Bronze Age Minoan civilization.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-alt">
+  <div class="container">
+    <div class="place" style="margin-bottom:0;">
+      <div class="place-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gyros.jpg?width=1000" alt="A Greek gyro wrap">
+      </div>
+      <div class="place-text">
+        <span class="eyebrow">Famous food</span>
+        <h3>Gyro and souvlaki, Greece's street-food staples</h3>
+        <p>Gyro — meat cooked on a vertical rotisserie and shaved into a pita with tomato, onion, and tzatziki — emerged in Greece in the 1970s as a local adaptation of Middle Eastern rotisserie cooking. Alongside souvlaki (skewered grilled meat), it's the everyday counterpart to the slower, mezze-style tavernas serving grilled fish and horiatiki salad.</p>
+        <ul class="list-check">
+          <li>We include a taverna dinner in Athens' Plaka district with live rebetiko music</li>
+          <li>Wine tasting at a Santorini vineyard growing the volcanic-soil Assyrtiko grape</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="greece-reserve">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Packages & pricing</span>
+      <h2>Choose a Greece package</h2>
+      <p>Prices are per traveler, land-only (flights not included), based on double occupancy.</p>
+    </div>
+
+    <div class="pkg-grid">
+      <div class="pkg">
+        <h3>Santorini Getaway</h3>
+        <div class="price">$1,540 <span>/ 4 days</span></div>
+        <ul>
+          <li>3 nights, caldera-view hotel</li>
+          <li>Sunset catamaran sail</li>
+          <li>Assyrtiko wine tasting</li>
+          <li>Daily breakfast</li>
+        </ul>
+        <button class="btn btn-dark btn-block pkg-pick" data-pkg="Santorini Getaway" data-price="1540">Select package</button>
+      </div>
+      <div class="pkg featured">
+        <h3>Classic Greece</h3>
+        <div class="price">$2,390 <span>/ 8 days</span></div>
+        <ul>
+          <li>Athens (3 nights) + Santorini (4 nights)</li>
+          <li>Acropolis & Ancient Agora guided tour</li>
+          <li>Plaka taverna dinner with live music</li>
+          <li>Ferry transfers included</li>
+        </ul>
+        <button class="btn btn-primary btn-block pkg-pick" data-pkg="Classic Greece" data-price="2390">Select package</button>
+      </div>
+      <div class="pkg">
+        <h3>Grand Tour: Athens, Santorini & Crete</h3>
+        <div class="price">$3,050 <span>/ 11 days</span></div>
+        <ul>
+          <li>Athens, Santorini, and Crete</li>
+          <li>Palace of Knossos guided visit</li>
+          <li>Traditional Cretan cooking class</li>
+          <li>Private guide throughout</li>
+        </ul>
+        <button class="btn btn-dark btn-block pkg-pick" data-pkg="Grand Tour: Athens, Santorini & Crete" data-price="3050">Select package</button>
+      </div>
+    </div>
+
+    <div class="booking" style="margin-top:48px;">
+      <div>
+        <span class="eyebrow" style="color:var(--gold-light);">Reservation desk</span>
+        <h3>Hold your dates</h3>
+        <p style="color:#d8dfe6;">No payment is taken now — this holds your spot and a Trepora trip designer will confirm details within one business day.</p>
+        <div class="summary-box">
+          <div class="summary-row"><span>Package</span><span id="greece-pkg-name-display">Classic Greece</span></div>
+          <div class="summary-row"><span>Price per traveler</span><span id="greece-summary-price">$2,390</span></div>
+          <div class="summary-row"><span>Travelers</span><span id="greece-summary-travelers">2</span></div>
+          <div class="summary-row total"><span>Estimated total</span><span id="greece-summary-total">$4,780</span></div>
+        </div>
+      </div>
+      <form id="greece-booking-form">
+        <div class="field">
+          <label for="pkg-select">Package</label>
+          <select id="greece-pkg-select" name="package">
+            <option value="Santorini Getaway" data-price="1540">Santorini Getaway — $1,540</option>
+            <option value="Classic Greece" data-price="2390" selected>Classic Greece — $2,390</option>
+            <option value="Grand Tour: Athens, Santorini & Crete" data-price="3050">Grand Tour: Athens, Santorini & Crete — $3,050</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="departure-date">Preferred departure</label>
+            <input type="date" id="greece-departure-date" required>
+          </div>
+          <div class="field">
+            <label for="travelers">Travelers</label>
+            <input type="number" id="greece-travelers" min="1" max="12" value="2" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input type="text" id="greece-full-name" placeholder="Jordan Rivera" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="greece-email" placeholder="you@example.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Hold my reservation</button>
+        <div class="confirm-msg" id="greece-confirm-msg">
+          Thanks, <span id="greece-confirm-name">traveler</span> — your reservation code is <strong id="greece-confirm-code">TRP-XXXXX</strong>. A trip designer will email you within one business day to confirm dates and take a deposit.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+</section>
+
+<section class="page" id="page-egypt" data-page="egypt">
+<section class="hero" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Great_Pyramid_of_Giza.jpg?width=1900');">
+  <div class="hero-inner">
+    <span class="eyebrow">Destination 06 · North Africa</span>
+    <h1>Egypt</h1>
+    <p class="lead">The last surviving wonder of the ancient world, temples carved deep into the Nile Valley, and a felucca sail at sunset that hasn't changed in a thousand years.</p>
+    <div class="hero-actions">
+      <a href="#egypt-reserve" class="btn btn-primary">Check prices & reserve</a>
+      <a href="#egypt-places" class="btn btn-outline">See famous places</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="boarding-pass">
+    <div class="bp-item"><div class="bp-label">Capital</div><div class="bp-value">Cairo</div></div>
+    <div class="bp-item"><div class="bp-label">Language</div><div class="bp-value">Arabic</div></div>
+    <div class="bp-item"><div class="bp-label">Currency</div><div class="bp-value">Egyptian Pound</div></div>
+    <div class="bp-item"><div class="bp-label">Best time to visit</div><div class="bp-value">Oct – Apr</div></div>
+    <div class="bp-stub">EG / Trepora</div>
+  </div>
+</div>
+
+<section id="egypt-places">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Famous places</span>
+      <h2>What you'll actually go see</h2>
+    </div>
+
+    <div class="place">
+      <div class="place-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Great_Pyramid_of_Giza.jpg?width=1000" alt="The Great Pyramid of Giza, Egypt">
+      </div>
+      <div class="place-text">
+        <span class="eyebrow">Giza Plateau, Cairo</span>
+        <h3>The Great Pyramid of Giza</h3>
+        <p>Built around 2560 BC as a tomb for the pharaoh Khufu, it held the record as the tallest man-made structure on Earth for nearly 3,800 years, only surpassed by Lincoln Cathedral's spire in the 14th century AD. It's the sole survivor of the ancient Seven Wonders of the World, standing alongside the Great Sphinx and two smaller pyramids on the same plateau.</p>
+        <ul class="list-check">
+          <li>We visit at opening time, before the plateau's midday heat and tour-bus crowds</li>
+          <li>Optional add-on: interior chamber entry to the pyramid itself</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <p style="margin-top:-10px;"><strong>Also on the itinerary:</strong> the Egyptian Museum's Tutankhamun treasures in Cairo, the temple complex of Karnak in Luxor, and the Valley of the Kings, burial site of Tutankhamun and Ramesses II.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-alt">
+  <div class="container">
+    <div class="place" style="margin-bottom:0;">
+      <div class="place-img">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Egyptian_food_Koshary.jpg?width=1000" alt="A plate of Egyptian koshari">
+      </div>
+      <div class="place-text">
+        <span class="eyebrow">Famous food</span>
+        <h3>Koshari, Egypt's national dish</h3>
+        <p>A layered mix of rice, lentils, chickpeas, and macaroni, topped with a spiced tomato sauce and crispy fried onions, koshari likely developed in the 19th century from a blend of local and South Asian influences arriving through trade. It's sold everywhere from street carts to sit-down restaurants and remains one of the cheapest, most filling meals in Cairo.</p>
+        <ul class="list-check">
+          <li>We stop at a long-running Cairo koshari house rather than a tourist-oriented version</li>
+          <li>A felucca sunset sail on the Nile with tea service is included on every package</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="egypt-reserve">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Packages & pricing</span>
+      <h2>Choose an Egypt package</h2>
+      <p>Prices are per traveler, land-only (flights not included), based on double occupancy.</p>
+    </div>
+
+    <div class="pkg-grid">
+      <div class="pkg">
+        <h3>Cairo & Giza</h3>
+        <div class="price">$1,450 <span>/ 4 days</span></div>
+        <ul>
+          <li>3 nights, central Cairo hotel</li>
+          <li>Giza Pyramids & Sphinx guided tour</li>
+          <li>Egyptian Museum visit</li>
+          <li>Nile felucca sunset sail</li>
+        </ul>
+        <button class="btn btn-dark btn-block pkg-pick" data-pkg="Cairo & Giza" data-price="1450">Select package</button>
+      </div>
+      <div class="pkg featured">
+        <h3>Classic Egypt</h3>
+        <div class="price">$2,590 <span>/ 9 days</span></div>
+        <ul>
+          <li>Cairo (3 nights) + Nile cruise (4 nights) to Luxor</li>
+          <li>Karnak Temple & Valley of the Kings</li>
+          <li>Koshari tasting with a local guide</li>
+          <li>Domestic flights included</li>
+        </ul>
+        <button class="btn btn-primary btn-block pkg-pick" data-pkg="Classic Egypt" data-price="2590">Select package</button>
+      </div>
+      <div class="pkg">
+        <h3>Grand Tour: Cairo to Aswan</h3>
+        <div class="price">$3,290 <span>/ 12 days</span></div>
+        <ul>
+          <li>Cairo, full Nile cruise, Luxor, and Aswan</li>
+          <li>Abu Simbel temple day trip</li>
+          <li>Nubian village visit near Aswan</li>
+          <li>Private Egyptologist guide throughout</li>
+        </ul>
+        <button class="btn btn-dark btn-block pkg-pick" data-pkg="Grand Tour: Cairo to Aswan" data-price="3290">Select package</button>
+      </div>
+    </div>
+
+    <div class="booking" style="margin-top:48px;">
+      <div>
+        <span class="eyebrow" style="color:var(--gold-light);">Reservation desk</span>
+        <h3>Hold your dates</h3>
+        <p style="color:#d8dfe6;">No payment is taken now — this holds your spot and a Trepora trip designer will confirm details within one business day.</p>
+        <div class="summary-box">
+          <div class="summary-row"><span>Package</span><span id="egypt-pkg-name-display">Classic Egypt</span></div>
+          <div class="summary-row"><span>Price per traveler</span><span id="egypt-summary-price">$2,590</span></div>
+          <div class="summary-row"><span>Travelers</span><span id="egypt-summary-travelers">2</span></div>
+          <div class="summary-row total"><span>Estimated total</span><span id="egypt-summary-total">$5,180</span></div>
+        </div>
+      </div>
+      <form id="egypt-booking-form">
+        <div class="field">
+          <label for="pkg-select">Package</label>
+          <select id="egypt-pkg-select" name="package">
+            <option value="Cairo & Giza" data-price="1450">Cairo & Giza — $1,450</option>
+            <option value="Classic Egypt" data-price="2590" selected>Classic Egypt — $2,590</option>
+            <option value="Grand Tour: Cairo to Aswan" data-price="3290">Grand Tour: Cairo to Aswan — $3,290</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="departure-date">Preferred departure</label>
+            <input type="date" id="egypt-departure-date" required>
+          </div>
+          <div class="field">
+            <label for="travelers">Travelers</label>
+            <input type="number" id="egypt-travelers" min="1" max="12" value="2" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input type="text" id="egypt-full-name" placeholder="Jordan Rivera" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="egypt-email" placeholder="you@example.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Hold my reservation</button>
+        <div class="confirm-msg" id="egypt-confirm-msg">
+          Thanks, <span id="egypt-confirm-name">traveler</span> — your reservation code is <strong id="egypt-confirm-code">TRP-XXXXX</strong>. A trip designer will email you within one business day to confirm dates and take a deposit.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Trepora</h4>
+        <p style="max-width:34ch;">A boutique travel agency designing small-group and private journeys to six countries we know well. Est. for people who read the whole guidebook.</p>
+      </div>
+      <div>
+        <h4>Destinations</h4>
+        <ul>
+          <li><a href="#france">France</a></li>
+          <li><a href="#italy">Italy</a></li>
+          <li><a href="#japan">Japan</a></li>
+          <li><a href="#morocco">Morocco</a></li>
+          <li><a href="#greece">Greece</a></li>
+          <li><a href="#egypt">Egypt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#home-services">Why Trepora</a></li>
+          <li><a href="#home-stories">Traveler stories</a></li>
+          <li><a href="#destinations">All destinations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>hello@trepora-travel.example</li>
+          <li>+1 (555) 019 - 2043</li>
+          <li>Mon&ndash;Sat, 9am&ndash;7pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Trepora Travel Co. Demo site for illustration purposes.</span>
+      <span>Photography courtesy of Wikimedia Commons contributors.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Trepora — single-project app
+// Handles: mobile nav toggle, hash-based page routing, and per-country reservation logic.
+
+(function () {
+  var PAGES = ['home', 'destinations', 'france', 'italy', 'japan', 'morocco', 'greece', 'egypt'];
+  var COUNTRY_PAGES = ['france', 'italy', 'japan', 'morocco', 'greece', 'egypt'];
+
+  function showPage(slug) {
+    document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+    var target = document.getElementById('page-' + slug);
+    if (target) target.classList.add('active');
+  }
+
+  function updateActiveNav(slug) {
+    document.querySelectorAll('.nav-links a[data-nav]').forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-nav') === slug);
+    });
+  }
+
+  function route() {
+    var raw = location.hash.replace('#', '') || 'home';
+    var slug = PAGES.indexOf(raw) !== -1 ? raw : raw.split('-')[0];
+    if (PAGES.indexOf(slug) === -1) slug = 'home';
+
+    showPage(slug);
+    updateActiveNav(slug);
+
+    // close mobile menu on navigation
+    var links = document.querySelector('.nav-links');
+    if (links) links.classList.remove('open');
+
+    if (PAGES.indexOf(raw) !== -1) {
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'auto' : 'auto' });
+    } else {
+      var el = document.getElementById(raw);
+      if (el) {
+        // wait one tick so the page is visible (display:block) before measuring position
+        setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+      } else {
+        window.scrollTo({ top: 0 });
+      }
+    }
+  }
+
+  function setupBooking(page) {
+    var form = document.getElementById(page + '-booking-form');
+    if (!form) return;
+
+    var pkgSelect = document.getElementById(page + '-pkg-select');
+    var travelers = document.getElementById(page + '-travelers');
+    var priceOut = document.getElementById(page + '-summary-price');
+    var travelersOut = document.getElementById(page + '-summary-travelers');
+    var totalOut = document.getElementById(page + '-summary-total');
+    var nameDisplay = document.getElementById(page + '-pkg-name-display');
+    var confirmMsg = document.getElementById(page + '-confirm-msg');
+    var confirmName = document.getElementById(page + '-confirm-name');
+    var confirmCode = document.getElementById(page + '-confirm-code');
+    var fullName = document.getElementById(page + '-full-name');
+
+    function currentPrice() {
+      var opt = pkgSelect.options[pkgSelect.selectedIndex];
+      return parseInt(opt.getAttribute('data-price'), 10) || 0;
+    }
+
+    function updateSummary() {
+      var price = currentPrice();
+      var n = Math.max(1, parseInt(travelers.value || '1', 10));
+      priceOut.textContent = '$' + price.toLocaleString();
+      travelersOut.textContent = n;
+      totalOut.textContent = '$' + (price * n).toLocaleString();
+      if (nameDisplay) nameDisplay.textContent = pkgSelect.value;
+    }
+
+    pkgSelect.addEventListener('change', updateSummary);
+    travelers.addEventListener('input', updateSummary);
+    updateSummary();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var first = (fullName.value || 'Traveler').split(' ')[0];
+      var code = 'TRP-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+      confirmName.textContent = first;
+      confirmCode.textContent = code;
+      confirmMsg.classList.add('show');
+      confirmMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      form.querySelector('button[type="submit"]').textContent = 'Reservation held ✓';
+    });
+
+    // quick "Select package" buttons on the pricing cards
+    document.querySelectorAll('#page-' + page + ' .pkg-pick').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var name = btn.getAttribute('data-pkg');
+        for (var i = 0; i < pkgSelect.options.length; i++) {
+          if (pkgSelect.options[i].value === name) pkgSelect.selectedIndex = i;
+        }
+        updateSummary();
+        var reserveEl = document.getElementById(page + '-reserve');
+        if (reserveEl) reserveEl.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // mobile nav toggle
+    var toggle = document.querySelector('.nav-toggle');
+    var links = document.querySelector('.nav-links');
+    if (toggle && links) {
+      toggle.addEventListener('click', function () {
+        links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', links.classList.contains('open'));
+      });
+    }
+
+    COUNTRY_PAGES.forEach(setupBooking);
+
+    window.addEventListener('hashchange', route);
+    route();
+  });
+})();
+
+</script>
+</body>
+</html>
